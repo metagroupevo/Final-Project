@@ -3,55 +3,80 @@
 #include <sstream>
 #include <cctype>
 
-std::string toLower(std::string value) {
-    for (int i = 0; i < static_cast<int>(value.length()); i++)
-        value[i] = static_cast<char>(std::tolower(static_cast<unsigned char>(value[i])));
+using namespace std;
+
+string toLower(string value) {
+    for (char& letter : value) {
+        unsigned char character = letter;
+        letter = static_cast<char>(tolower(character));
+    }
     return value;
 }
 
-std::string readRequired(const std::string& prompt) {
+string readRequired() {
     while (true) {
-        std::cout << prompt;
-        std::string value;
-        std::getline(std::cin, value);
-        if (value.find_first_not_of(" \t\r\n") != std::string::npos)
-            return value;
-        std::cout << "Input cannot be empty.\n";
+        string value;
+        getline(cin, value);
+
+        for (unsigned char character : value) {
+            if (!isspace(character)) {
+                return value;
+            }
+        }
+        cout << "Input cannot be empty. Try again: ";
     }
 }
 
-int readInt(const std::string& prompt, int minimum, int maximum) {
+int readInt(int minimum, int maximum) {
     while (true) {
-        std::string line = readRequired(prompt);
-        std::stringstream parser(line);
+        string line = readRequired();
+        // Read one number from the line and reject any extra text.
+        istringstream input(line);
         int value;
         char extra;
-        if ((parser >> value) && !(parser >> extra) && value >= minimum && value <= maximum)
-            return value;
-        std::cout << "Enter a whole number from " << minimum << " to " << maximum << ".\n";
+
+        if ((input >> value) && !(input >> extra)) {
+            if (value >= minimum && value <= maximum) {
+                return value;
+            }
+        }
+        cout << "Enter a whole number from " << minimum << " to " << maximum << ". Try again: ";
     }
 }
 
-double readDouble(const std::string& prompt, double minimum, double maximum) {
+double readDouble(double minimum, double maximum) {
     while (true) {
-        std::string line = readRequired(prompt);
-        std::stringstream parser(line);
+        string line = readRequired();
+        istringstream input(line);
         double value;
         char extra;
-        if ((parser >> value) && !(parser >> extra) && value >= minimum && value <= maximum)
-            return value;
-        std::cout << "Enter a number from " << minimum << " to " << maximum << ".\n";
+
+        if ((input >> value) && !(input >> extra)) {
+            if (value >= minimum && value <= maximum) {
+                return value;
+            }
+        }
+        cout << "Enter a number from " << minimum << " to " << maximum << ". Try again: ";
     }
 }
 
-std::string readChoice(const std::string& prompt, const std::string choices[], int size) {
+string readChoice(const string choices[], int size) {
     while (true) {
-        std::string value = toLower(readRequired(prompt));
-        for (int i = 0; i < size; i++)
-            if (value == toLower(choices[i]))
+        string value = readRequired();
+        string lowerValue = toLower(value);
+        for (int i = 0; i < size; i++) {
+            if (lowerValue == toLower(choices[i])) {
                 return choices[i];
-        std::cout << "Valid values: ";
-        for (int i = 0; i < size; i++)
-            std::cout << choices[i] << (i == size - 1 ? ".\n" : ", ");
+            }
+        }
+
+        cout << "Valid values: ";
+        for (int i = 0; i < size; i++) {
+            if (i > 0) {
+                cout << ", ";
+            }
+            cout << choices[i];
+        }
+        cout << ". Try again: ";
     }
 }

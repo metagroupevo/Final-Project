@@ -7,26 +7,40 @@ const int DISTRICT_COUNT = 5;
 
 struct Road {
     int id;
-    std::string name, location, traffic, condition;
+    std::string name;
+    std::string location;
+    std::string traffic;
+    std::string condition;
 };
 struct Facility {
     int id;
-    std::string name, type, location;
+    std::string name;
+    std::string type;
+    std::string location;
     int capacity;
     std::string status;
 };
 struct Emergency {
     int id;
-    std::string type, location, availability, responseStatus;
+    std::string type;
+    std::string location;
+    std::string availability;
+    std::string responseStatus;
 };
 struct Utility {
     int id;
-    std::string type, area, status;
+    std::string type;
+    std::string area;
+    std::string status;
     double usage;
 };
 struct Request {
     int id;
-    std::string requester, category, location, priority, status;
+    std::string requester;
+    std::string category;
+    std::string location;
+    std::string priority;
+    std::string status;
 };
 
 struct CityData {

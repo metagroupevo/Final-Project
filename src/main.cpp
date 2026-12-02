@@ -2,46 +2,50 @@
 #include "input.h"
 #include <iostream>
 
+using namespace std;
+
 int main() {
-    std::cout << "Smart City Infrastructure System\n";
-    int capacity = readInt("Enter Utility Monitoring capacity (1-100): ", 1, MAX_RECORDS);
+    cout << "Smart City Infrastructure System\n";
+    cout << "Enter Utility Monitoring capacity (1-100): ";
+    int capacity = readInt(1, MAX_RECORDS);
     CityData city;
     initializeCity(city, capacity);
 
-    while (true) {
-        std::cout << "\n=== MAIN DASHBOARD ===\n"
-                  << "[1] Road & Transportation Management\n"
-                  << "[2] Public Facility Management\n"
-                  << "[3] Emergency Service Management\n"
-                  << "[4] Utility Monitoring\n"
-                  << "[5] Citizen Service Requests\n"
-                  << "[6] City Statistics\n"
-                  << "[7] Search and Sort Records\n"
-                  << "[8] System Information\n"
-                  << "[0] Exit\n";
-        int choice = readInt("Choice: ", 0, 8);
-        if (choice == 1)
+    int choice;
+    do {
+        cout << "\n=== MAIN DASHBOARD ===\n";
+        cout << "[1] Road & Transportation Management\n";
+        cout << "[2] Public Facility Management\n";
+        cout << "[3] Emergency Service Management\n";
+        cout << "[4] Utility Monitoring\n";
+        cout << "[5] Citizen Service Requests\n";
+        cout << "[6] City Statistics\n";
+        cout << "[7] Search and Sort Records\n";
+        cout << "[8] System Information\n";
+        cout << "[0] Exit\n";
+        cout << "Choice: ";
+        choice = readInt(0, 8);
+
+        if (choice == 1) {
             roadMenu(city);
-        else if (choice == 2)
+        } else if (choice == 2) {
             facilityMenu(city);
-        else if (choice == 3)
+        } else if (choice == 3) {
             emergencyMenu(city);
-        else if (choice == 4)
+        } else if (choice == 4) {
             utilityMenu(city);
-        else if (choice == 5)
+        } else if (choice == 5) {
             requestMenu(city);
-        else if (choice == 6)
+        } else if (choice == 6) {
             showStatistics(city);
-        else if (choice == 7)
+        } else if (choice == 7) {
             searchSortMenu(city);
-        else if (choice == 8)
+        } else if (choice == 8) {
             showSystemInformation(city);
-        else {
-            releaseCity(city);
-            std::cout
-                << "Utility array released with delete[] and pointer set to nullptr. Goodbye!\n";
-            break;
         }
-    }
+    } while (choice != 0);
+
+    releaseCity(city);
+    cout << "Utility array released with delete[] and pointer set to nullptr. Goodbye!\n";
     return 0;
 }
